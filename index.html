@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TravelPlan · 行程规划</title>
+  <meta name="description" content="输入目的地、日期、人数和兴趣，自动生成每日旅行行程。">
+</head>
+<body>
+  <header>
+    <h1>TravelPlan</h1>
+    <p class="subtitle">告诉我去哪、什么时候、几个人、喜欢什么，我来排每天的行程。</p>
+  </header>
+
+  <main>
+    <form id="trip-form" class="card" novalidate>
+      <label>
+        目的地
+        <input name="destination" type="text" placeholder="例如：京都" required maxlength="100">
+      </label>
+
+      <div class="row">
+        <label>
+          出发日期
+          <input name="startDate" type="date" required>
+        </label>
+        <label>
+          返回日期
+          <input name="endDate" type="date" required>
+        </label>
+        <label class="narrow">
+          人数
+          <input name="travelers" type="number" min="1" max="20" value="2" required>
+        </label>
+      </div>
+
+      <fieldset>
+        <legend>感兴趣的方向</legend>
+        <div id="interest-chips" class="chips"></div>
+        <input name="customInterests" type="text" placeholder="其他兴趣，用逗号分隔，例如：寺庙，咖啡馆" maxlength="200">
+      </fieldset>
+
+      <details id="key-panel" class="key-panel">
+        <summary>Anthropic API Key（不填则生成示例行程）</summary>
+        <label>
+          API Key
+          <input name="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-...">
+        </label>
+        <label class="inline">
+          <input name="rememberKey" type="checkbox">
+          在这个浏览器里记住
+        </label>
+        <p class="hint">
+          Key 只保存在你的浏览器里，直接发送给 Anthropic，不经过其他服务器。
+          调用会按你的账户计费。在公共电脑上不要勾选“记住”。
+        </p>
+        <button type="button" id="forget-key" class="secondary">清除已保存的 Key</button>
+      </details>
+
+      <button type="submit" id="submit-btn">生成行程</button>
+      <p id="form-error" class="error" role="alert" hidden></p>
+    </form>
+
+    <section id="result" aria-live="polite"></section>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
