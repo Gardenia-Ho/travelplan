@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TravelPlan · 行程规划</title>
-  <link rel="stylesheet" href="/static/style.css">
+  <meta name="description" content="输入目的地、日期、人数和兴趣，自动生成每日旅行行程。">
 </head>
 <body>
   <header>
@@ -22,11 +22,11 @@
       <div class="row">
         <label>
           出发日期
-          <input name="start_date" type="date" required>
+          <input name="startDate" type="date" required>
         </label>
         <label>
           返回日期
-          <input name="end_date" type="date" required>
+          <input name="endDate" type="date" required>
         </label>
         <label class="narrow">
           人数
@@ -37,8 +37,25 @@
       <fieldset>
         <legend>感兴趣的方向</legend>
         <div id="interest-chips" class="chips"></div>
-        <input id="custom-interest" type="text" placeholder="其他兴趣，用逗号分隔，例如：寺庙，咖啡馆" maxlength="200">
+        <input name="customInterests" type="text" placeholder="其他兴趣，用逗号分隔，例如：寺庙，咖啡馆" maxlength="200">
       </fieldset>
+
+      <details id="key-panel" class="key-panel">
+        <summary>Anthropic API Key（不填则生成示例行程）</summary>
+        <label>
+          API Key
+          <input name="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-...">
+        </label>
+        <label class="inline">
+          <input name="rememberKey" type="checkbox">
+          在这个浏览器里记住
+        </label>
+        <p class="hint">
+          Key 只保存在你的浏览器里，直接发送给 Anthropic，不经过其他服务器。
+          调用会按你的账户计费。在公共电脑上不要勾选“记住”。
+        </p>
+        <button type="button" id="forget-key" class="secondary">清除已保存的 Key</button>
+      </details>
 
       <button type="submit" id="submit-btn">生成行程</button>
       <p id="form-error" class="error" role="alert" hidden></p>
@@ -47,6 +64,6 @@
     <section id="result" aria-live="polite"></section>
   </main>
 
-  <script src="/static/app.js"></script>
+  <script type="module" src="./src/main.js"></script>
 </body>
 </html>

@@ -92,3 +92,11 @@ button:disabled { opacity: 0.6; cursor: wait; }
   .activity { flex-direction: column; gap: 2px; }
   .activity .time { flex-basis: auto; }
 }
+
+.key-panel { border: 1px dashed var(--border); border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; }
+.key-panel summary { cursor: pointer; font-weight: 600; }
+.key-panel[open] summary { margin-bottom: 12px; }
+.key-panel input[type="password"] { font: inherit; font-weight: 400; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; }
+label.inline { flex-direction: row; align-items: center; font-weight: 400; gap: 6px; }
+.hint { color: var(--muted); font-size: 0.85rem; margin: 0 0 10px; }
+button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); width: auto; padding: 6px 14px; font-weight: 400; }
