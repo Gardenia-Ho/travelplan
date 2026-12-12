@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TravelPlan · 行程规划</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>TravelPlan</h1>
+    <p class="subtitle">告诉我去哪、什么时候、几个人、喜欢什么，我来排每天的行程。</p>
+  </header>
+
+  <main>
+    <form id="trip-form" class="card" novalidate>
+      <label>
+        目的地
+        <input name="destination" type="text" placeholder="例如：京都" required maxlength="100">
+      </label>
+
+      <div class="row">
+        <label>
+          出发日期
+          <input name="start_date" type="date" required>
+        </label>
+        <label>
+          返回日期
+          <input name="end_date" type="date" required>
+        </label>
+        <label class="narrow">
+          人数
+          <input name="travelers" type="number" min="1" max="20" value="2" required>
+        </label>
+      </div>
+
+      <fieldset>
+        <legend>感兴趣的方向</legend>
+        <div id="interest-chips" class="chips"></div>
+        <input id="custom-interest" type="text" placeholder="其他兴趣，用逗号分隔，例如：寺庙，咖啡馆" maxlength="200">
+      </fieldset>
+
+      <button type="submit" id="submit-btn">生成行程</button>
+      <p id="form-error" class="error" role="alert" hidden></p>
+    </form>
+
+    <section id="result" aria-live="polite"></section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
