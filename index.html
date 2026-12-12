@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TravelPlan · 一键生成每日旅行行程</title>
+  <meta name="description" content="输入目的地、日期、人数和兴趣，几秒排好每天的行程：按区域安排景点、吃饭和夜间活动，少走回头路。免费使用，无需注册。">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="canonical" href="https://gardenia-ho.github.io/travelplan/">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="TravelPlan">
+  <meta property="og:title" content="TravelPlan · 一键生成每日旅行行程">
+  <meta property="og:description" content="输入目的地、日期、人数和兴趣，几秒排好每天的行程。">
+  <meta property="og:url" content="https://gardenia-ho.github.io/travelplan/">
+  <meta property="og:image" content="https://gardenia-ho.github.io/travelplan/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="module" crossorigin src="./assets/index-DbmuO_SR.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C9uP9mjk.css">
+</head>
+<body>
+  <a class="skip-link" href="#trip-form">跳到行程表单</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="TravelPlan 首页">
+        <img src="./favicon.svg" alt="" width="28" height="28">
+        <span>TravelPlan</span>
+      </a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>说出目的地，几秒排好每天的行程</h1>
+      <p>选好日期、人数和兴趣，我们按区域安排景点、吃饭和夜间活动，少走回头路。</p>
+    </div>
+  </section>
+
+  <main class="container layout">
+    <form id="trip-form" class="panel trip-form" novalidate aria-labelledby="form-title">
+      <h2 id="form-title" class="panel-title">你的旅行</h2>
+
+      <div class="field">
+        <label for="destination">目的地</label>
+        <input id="destination" name="destination" type="text" list="destination-list" autocomplete="off"
+               placeholder="例如：京都" maxlength="50" aria-describedby="destination-error">
+        <datalist id="destination-list"></datalist>
+        <p class="field-error" id="destination-error" hidden></p>
+        <div class="quick">
+          <span class="quick-label" id="quick-label">热门</span>
+          <div id="quick-destinations" class="quick-list" role="group" aria-labelledby="quick-label"></div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="startDate">出发日期</label>
+          <input id="startDate" name="startDate" type="date" aria-describedby="startDate-error">
+          <p class="field-error" id="startDate-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="endDate">返回日期</label>
+          <input id="endDate" name="endDate" type="date" aria-describedby="endDate-error">
+          <p class="field-error" id="endDate-error" hidden></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="travelers">人数</label>
+        <div class="stepper">
+          <button type="button" class="stepper-btn" data-step="-1" aria-label="减少一人">−</button>
+          <input id="travelers" name="travelers" type="number" inputmode="numeric" min="1" max="20" value="2"
+                 aria-describedby="travelers-error">
+          <button type="button" class="stepper-btn" data-step="1" aria-label="增加一人">+</button>
+        </div>
+        <p class="field-error" id="travelers-error" hidden></p>
+      </div>
+
+      <fieldset class="field">
+        <legend>感兴趣的方向 <span class="optional">可多选</span></legend>
+        <div id="interest-chips" class="chips"></div>
+        <label for="customInterests" class="sr-only">其他兴趣</label>
+        <input id="customInterests" name="customInterests" type="text" maxlength="100"
+               placeholder="其他兴趣，用逗号分隔，例如：寺庙，咖啡">
+      </fieldset>
+
+      <button type="submit" id="submit-btn" class="btn btn-primary btn-block">生成行程</button>
+    </form>
+
+    <section id="result" class="result" aria-live="polite" aria-busy="false" aria-label="行程">
+      <div class="panel empty-state">
+        <svg class="empty-art" viewBox="0 0 120 96" aria-hidden="true">
+          <path d="M18 74c18-6 22-30 44-30s26 18 42 6" fill="none" stroke="#99d5cc" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/>
+          <circle cx="18" cy="74" r="6" fill="#0f766e"/>
+          <path d="M104 50c0-9 7-16 0-26-7 10 0 17 0 26z" fill="#f59e0b"/>
+          <path d="M104 20a10 10 0 0 0-10 10c0 8 10 20 10 20s10-12 10-20a10 10 0 0 0-10-10z" fill="#f97316"/>
+          <circle cx="104" cy="30" r="3.5" fill="#fff"/>
+        </svg>
+        <h2>还没有行程</h2>
+        <p>填写目的地和日期，点“生成行程”就能看到每天的安排。</p>
+        <p class="muted" id="coverage"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>行程由内置资料按规则生成，仅供参考。开放时间、门票和预约以官方信息为准。</p>
+      <p><a href="https://github.com/Gardenia-Ho/travelplan">GitHub 源代码</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
