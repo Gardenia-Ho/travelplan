@@ -99,12 +99,12 @@ input[type="text"], input[type="date"], input[type="number"] {
 input:hover { border-color: #b4bec9; }
 input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgb(15 118 110 / 0.18); }
 input[aria-invalid="true"] { border-color: var(--error); }
+input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px rgb(180 35 24 / 0.15); }
 .field-error { color: var(--error); font-size: 0.875rem; margin-top: 6px; }
 
-.quick { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.quick { display: flex; align-items: baseline; gap: 8px; margin-top: 10px; }
 .quick-label { font-size: 0.8125rem; color: var(--muted); flex: none; }
-.quick-list { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
-.quick-list::-webkit-scrollbar { display: none; }
+.quick-list { display: flex; flex-wrap: wrap; gap: 6px; }
 .quick-btn {
   flex: none; padding: 4px 12px; min-height: 32px;
   border: 1px solid var(--border); border-radius: 999px;
@@ -126,7 +126,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .chip { position: relative; cursor: pointer; }
-.chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip input { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; }
 .chip span {
   display: inline-flex; align-items: center; min-height: 36px; padding: 4px 14px;
   border: 1px solid #cfd6de; border-radius: 999px;
@@ -135,7 +135,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
 }
 .chip:hover span { border-color: var(--primary); }
 .chip input:checked + span { background: var(--primary); border-color: var(--primary); color: #fff; }
-.chip input:checked + span::before { content: "✓"; margin-right: 4px; font-size: 0.8em; }
+.chip input:checked + span::before { content: "✓" / ""; margin-right: 4px; font-size: 0.8em; }
 .chip input:focus-visible + span { outline: 3px solid #5eead4; outline-offset: 2px; }
 
 .btn {
@@ -164,6 +164,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
 .empty-state p + p { margin-top: 8px; font-size: 0.9rem; }
 
 .skeleton { display: grid; gap: 14px; }
+.result[aria-busy="true"] > :not(.skeleton) { opacity: 0.5; transition: opacity 0.15s; }
 .skeleton-line {
   height: 16px; border-radius: 8px;
   background: linear-gradient(90deg, #eef1f4 25%, #f7f9fa 50%, #eef1f4 75%) 0 0 / 200% 100%;
@@ -203,7 +204,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
 .stop-title { font-size: 1rem; }
 .badge { font-size: 0.75rem; padding: 1px 8px; border-radius: 6px; background: var(--primary-soft); color: var(--primary-dark); font-weight: 600; }
 .stop-place { font-size: 0.875rem; color: var(--muted); margin-top: 2px; }
-.stop-place::before { content: "📍"; margin-right: 4px; font-size: 0.8em; }
+.stop-place::before { content: "📍" / ""; margin-right: 4px; font-size: 0.8em; }
 .stop-desc { margin-top: 4px; font-size: 0.95rem; }
 
 .stop[data-cat="美食"] .badge { background: #fff1e6; color: #9a3412; }

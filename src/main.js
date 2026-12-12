@@ -153,7 +153,8 @@ function generate(trip, nextVariant) {
   variant = nextVariant;
   submitBtn.disabled = true;
   result.setAttribute("aria-busy", "true");
-  renderLoading();
+  // Keep the current plan on screen (dimmed) while a new version is made, so the page doesn't jump.
+  if (!result.querySelector(".plan-head")) renderLoading();
   setTimeout(() => {
     try {
       renderPlan(trip, planTrip(trip, variant));
